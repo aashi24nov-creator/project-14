@@ -1,0 +1,6 @@
+{
+  "name": "CropCycle AI",
+  "description": "Multi-agent agricultural circular economy system for crop residue management, cost-benefit modeling, RAG-grounded alternatives, and stubble burning reduction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

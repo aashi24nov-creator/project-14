@@ -1,11 +1,42 @@
-<div align="center">
+# CropCycle AI — Crop Residue Circular Economy & Stubble Burning Reduction System
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Topic 14 Agentic AI Capstone Project built with React, TypeScript, Express, Tailwind CSS, and the Gemini Interactions API (`@google/genai`).
 
-  <h1>Built with AI Studio</h2>
+## Features & Capstone Alignment
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **6 Coordinated Agents**:
+  1. **Supervisor Agent** — Validates farm intake and dispatches downstream agents.
+  2. **Residue Assessment Agent** — Calculates crop residue tonnage (or farmer override), moisture-adjusted dry matter, CO₂e, PM2.5, and NPK nutrient losses from open burning.
+  3. **Alternative Utilisation Agent** — Uses TF-IDF + metadata RAG retrieval over 7 agricultural extension documents to shortlist feasible circular-economy pathways.
+  4. **Cost & Environmental Analysis Agent** — Models state-level subsidies (Punjab, Haryana, UP, MP, Maharashtra), net cost, revenue, net return, turnaround window, and emissions avoided.
+  5. **Gemini Explanation Agent** — Calls `gemini-helium` server-side via `@google/genai` Interactions API to synthesize structured English action timelines, risk watchouts, and a Hindi summary.
+  6. **Validation & Oversight Agent** — Executes 6 automated sanity, budget, sowing-window, zero-burn diversion, and human sign-off checks.
+- **Advisor Chat**: Grounded multi-turn Q&A in English or Hindi using active farm analysis context and RAG citations.
+- **Knowledge Base (RAG)**: Searchable corpus of ICAR, IARI PUSA, MNRE, NDDB, and SMAM/CRM guidelines with a live retrieval tester.
+- **Verification Test Scenarios**: 6 automated test scenarios validating normal crops, urgent turnaround windows, low-budget smallholders, woody cotton stalks, extreme residue sanity warnings, and invalid input blocking.
+- **Session History**: Persistent browser memory supporting run reload, side-by-side comparison, farmer approval sign-off records, and CSV export.
+- **Architecture & Compliance Matrix**: Interactive SVG diagram and mapping to every capstone guideline.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Environment Configuration
 
-</div>
+Copy `.env.example` to `.env` and set your Gemini API key:
+
+```env
+GEMINI_API_KEY="your_gemini_api_key"
+```
+
+Never commit `.env` to GitHub.
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+For production builds:
+
+```bash
+npm run build
+npm start
+```
