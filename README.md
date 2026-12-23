@@ -1,4 +1,5 @@
 # CropCycle AI — Crop Residue Circular Economy & Stubble Burning Reduction System
+https://ai.studio/apps/7192c72d-af18-4462-a4c0-8687ca8cd756
 
 Topic 14 Agentic AI Capstone Project built with React, TypeScript, Express, Tailwind CSS, and the Gemini Interactions API (`@google/genai`).
 
