@@ -138,7 +138,7 @@ app.post('/api/analyze', async (req, res) => {
 
     const input: FarmInput = {
       farmerName: typeof body.farmerName === 'string' ? body.farmerName.trim() : '',
-      crop: body.crop ?? 'wheat',
+      crop: body.crop as FarmInput['crop'],
       landAreaAcres: Number(body.landAreaAcres),
       residueTonnes:
         body.residueTonnes === null ||
@@ -146,7 +146,7 @@ app.post('/api/analyze', async (req, res) => {
         body.residueTonnes === ('' as unknown as number)
           ? null
           : Number(body.residueTonnes),
-      state: body.state ?? 'Punjab',
+      state: body.state as FarmInput['state'],
       budgetInr: Number(body.budgetInr),
       sowingWindowDays: Number(body.sowingWindowDays),
       machineryAccess: body.machineryAccess ?? 'rental',
@@ -211,7 +211,9 @@ app.post('/api/analyze', async (req, res) => {
     const llmStart = Date.now();
     const ai = getGeminiClient();
 
-    if (!ai) {
+    if (!topPathway.withinBudget || !topPathway.withinWindow) {
+      geminiError = 'No option fits both budget and sowing window. AI advice skipped; please get human review.';
+    } else if (!ai) {
       geminiError = 'GEMINI_API_KEY is not configured in Settings > Secrets.';
     } else {
       try {
@@ -236,7 +238,7 @@ app.post('/api/analyze', async (req, res) => {
           store: false,
           generation_config: { thinking_level: 'low' },
           system_instruction:
-            'You are the Gemini Advisory Agent inside CropCycle AI. Keep every field ultra-crisp, punchy, and scannable (avoid long paragraphs!). Ground every rupee and tonne strictly in the provided data. Always populate hindiSummary with 2 crisp Hindi sentences.',
+            'You are the Gemini Advisory Agent inside CropCycle AI. Keep every field ultra-crisp, punchy, and scannable (avoid long paragraphs!). Ground every rupee and tonne strictly in the provided data. The recommended pathway is the first entry in topTwoPathways; do not recommend a different one. Always populate hindiSummary with 2 crisp Hindi sentences.',
           input: `Generate a concise multi-agent consensus verdict for this farm:\n${JSON.stringify(promptContext)}`,
           response_format: {
             type: 'text',
@@ -314,9 +316,7 @@ app.post('/api/analyze', async (req, res) => {
 
         if (interaction.output_text) {
           geminiAdvisory = parseAdvisoryJson(interaction.output_text);
-          if (!pathways.some((p) => p.id === geminiAdvisory?.recommendedPathwayId)) {
-            geminiAdvisory.recommendedPathwayId = topPathway.id;
-          }
+          geminiAdvisory.recommendedPathwayId = topPathway.id;
         } else {
           geminiError = 'Gemini returned an empty advisory response.';
         }
@@ -362,7 +362,7 @@ app.post('/api/analyze', async (req, res) => {
       environmentalEquivalents,
       ragMatches,
       pathways,
-      topPathwayId: geminiAdvisory?.recommendedPathwayId || topPathway.id,
+      topPathwayId: topPathway.id,
       validationChecks: validation.checks,
       requiresHumanApproval: validation.requiresHumanApproval,
       agentTrace: [
