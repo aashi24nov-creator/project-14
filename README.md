@@ -1,4 +1,7 @@
 # CropCycle AI
+### RAG Knowledge Base:
+1. [Central Sector CRM Guidelines – Ministry of Agriculture](https://agrimachinery.nic.in)
+2. [Punjab Crop Residue Management Policy – Dept. of Agriculture Punjab](https://punjab.gov.in)
 
 **Domain:** Agriculture and Sustainability · **Capstone problem statement 14:** Crop Residue Circular Economy
 
