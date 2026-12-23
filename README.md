@@ -5,13 +5,15 @@ Topic 14 Agentic AI Capstone Project built with React, TypeScript, Express, Tail
 
 ## Features & Capstone Alignment
 
-- **6 Coordinated Agents**:
-  1. **Supervisor Agent** — Validates farm intake and dispatches downstream agents.
-  2. **Residue Assessment Agent** — Calculates crop residue tonnage (or farmer override), moisture-adjusted dry matter, CO₂e, PM2.5, and NPK nutrient losses from open burning.
-  3. **Alternative Utilisation Agent** — Uses TF-IDF + metadata RAG retrieval over 7 agricultural extension documents to shortlist feasible circular-economy pathways.
-  4. **Cost & Environmental Analysis Agent** — Models state-level subsidies (Punjab, Haryana, UP, MP, Maharashtra), net cost, revenue, net return, turnaround window, and emissions avoided.
-  5. **Gemini Explanation Agent** — Calls `gemini-helium` server-side via `@google/genai` Interactions API to synthesize structured English action timelines, risk watchouts, and a Hindi summary.
-  6. **Validation & Oversight Agent** — Executes 6 automated sanity, budget, sowing-window, zero-burn diversion, and human sign-off checks.
+- **8 Coordinated Agents**:
+ Supervisor Agent: checks farm details and starts the workflow.
+Residue Assessment Agent: estimates residue, emissions and nutrient loss.
+RAG Retrieval Agent: finds relevant information in the 7 documents.
+Alternative Utilisation Agent: ranks the suitable options.
+Cost and Subsidy Agent: calculates cost, subsidy and return.
+Environmental Impact Agent: calculates avoided emissions and smoke.
+Gemini Advisory Agent: explains the plan in English and Hindi.
+Validation and Oversight Agent: runs safety checks and asks for farmer approval.
 - **Advisor Chat**: Grounded multi-turn Q&A in English or Hindi using active farm analysis context and RAG citations.
 - **Knowledge Base (RAG)**: Searchable corpus of ICAR, IARI PUSA, MNRE, NDDB, and SMAM/CRM guidelines with a live retrieval tester.
 - **Verification Test Scenarios**: 6 automated test scenarios validating normal crops, urgent turnaround windows, low-budget smallholders, woody cotton stalks, extreme residue sanity warnings, and invalid input blocking.
