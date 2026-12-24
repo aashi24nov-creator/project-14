@@ -7,6 +7,7 @@ import { KnowledgeBaseView } from './components/KnowledgeBaseView.tsx';
 import { TestScenariosView } from './components/TestScenariosView.tsx';
 import { HistoryView } from './components/HistoryView.tsx';
 import { ArchitectureView } from './components/ArchitectureView.tsx';
+import { PythonCodeView } from './components/PythonCodeView.tsx';
 import type {
   AnalysisResult,
   ChatMessage,
@@ -24,6 +25,7 @@ const TAB_LABELS: Record<NavTab, string> = {
   tests: 'Test Scenarios',
   history: 'Session History',
   architecture: 'Architecture',
+  python: 'Python Code',
 };
 
 function loadHistory(): AnalysisResult[] {
@@ -222,6 +224,8 @@ export default function App() {
           {activeTab === 'architecture' && (
             <ArchitectureView onNavigate={setActiveTab} />
           )}
+
+          {activeTab === 'python' && <PythonCodeView />}
         </main>
       </div>
     </div>

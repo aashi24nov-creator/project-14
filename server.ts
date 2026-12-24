@@ -102,6 +102,39 @@ app.get('/api/knowledge', (_req, res) => {
   res.json({ documents: getKnowledgeBase() });
 });
 
+const PYTHON_PROJECT_FILES = [
+  'app.py',
+  'agents.py',
+  'tools.py',
+  'rag.py',
+  'data.py',
+  'tests/test_scenarios.py',
+  'requirements.txt',
+  '.env.example',
+  'README.md',
+];
+
+app.get('/api/python/files', (_req, res) => {
+  try {
+    const baseDir = path.resolve(__dirname, 'python_app');
+    const files = PYTHON_PROJECT_FILES.map((relPath) => {
+      const fullPath = path.join(baseDir, relPath);
+      const content = fs.existsSync(fullPath) ? fs.readFileSync(fullPath, 'utf8') : '';
+      return {
+        path: relPath,
+        content,
+        bytes: Buffer.byteLength(content, 'utf8'),
+        lines: content ? content.split('\n').length : 0,
+      };
+    });
+    res.json({ files });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Unable to read Python files.',
+    });
+  }
+});
+
 app.post('/api/rag/search', (req, res) => {
   const { query, crop, state, topK } = req.body ?? {};
   if (typeof query !== 'string' || query.trim().length === 0) {

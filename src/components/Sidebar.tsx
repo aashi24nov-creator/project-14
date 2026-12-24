@@ -3,6 +3,7 @@ import {
   BookOpen,
   CheckSquare,
   Clock,
+  FileCode,
   Layers,
   MessageSquare,
   Sprout,
@@ -15,7 +16,8 @@ export type NavTab =
   | 'knowledge'
   | 'tests'
   | 'history'
-  | 'architecture';
+  | 'architecture'
+  | 'python';
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -36,6 +38,7 @@ const NAV_ITEMS: Array<{
   { id: 'tests', label: 'Test Scenarios', icon: CheckSquare },
   { id: 'history', label: 'History', icon: Clock },
   { id: 'architecture', label: 'Architecture', icon: Layers },
+  { id: 'python', label: 'Python Code', icon: FileCode },
 ];
 
 export function Sidebar({
