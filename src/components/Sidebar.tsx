@@ -3,9 +3,12 @@ import {
   BookOpen,
   CheckSquare,
   Clock,
+  Compass,
+  Database,
   FileCode,
   Layers,
   MessageSquare,
+  Sparkles,
   Sprout,
   X,
 } from 'lucide-react';
@@ -13,7 +16,10 @@ import {
 export type NavTab =
   | 'analysis'
   | 'chat'
+  | 'agents'
+  | 'guide'
   | 'knowledge'
+  | 'database'
   | 'tests'
   | 'history'
   | 'architecture'
@@ -22,6 +28,7 @@ export type NavTab =
 interface SidebarProps {
   activeTab: NavTab;
   onSelectTab: (tab: NavTab) => void;
+  onGoHome: () => void;
   historyCount: number;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -34,7 +41,10 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'analysis', label: 'Dashboard', icon: Sprout },
   { id: 'chat', label: 'Advisor Chat', icon: MessageSquare },
+  { id: 'agents', label: 'Agents Used', icon: Sparkles },
+  { id: 'guide', label: 'About & Guide', icon: Compass },
   { id: 'knowledge', label: 'Knowledge Base', icon: BookOpen },
+  { id: 'database', label: 'Database', icon: Database },
   { id: 'tests', label: 'Test Scenarios', icon: CheckSquare },
   { id: 'history', label: 'History', icon: Clock },
   { id: 'architecture', label: 'Architecture', icon: Layers },
@@ -44,6 +54,7 @@ const NAV_ITEMS: Array<{
 export function Sidebar({
   activeTab,
   onSelectTab,
+  onGoHome,
   historyCount,
   mobileOpen,
   onCloseMobile,
@@ -60,9 +71,10 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => {
-            onSelectTab('analysis');
+            onGoHome();
             onCloseMobile();
           }}
+          title="Return to Welcome Screen"
           className="flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ED191] rounded-md cursor-pointer"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#35B372] to-[#16663E] text-white shadow-md shadow-black/25 shrink-0">

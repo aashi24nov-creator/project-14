@@ -89,16 +89,15 @@ with st.sidebar:
         options=list(STATE_PROFILES.keys()),
         index=list(STATE_PROFILES.keys()).index(preset["state"]),
     )
-    area = st.number_input("Land Area (acres)", min_value=0.5, max_value=500.0, value=float(preset["land_area_acres"]), step=0.5)
+    area = st.number_input("Land Area (acres)", min_value=0.01, value=float(preset["land_area_acres"]), step=0.1)
     override_val = st.number_input(
         "Residue Override (t, 0 = auto)",
         min_value=0.0,
-        max_value=500.0,
         value=float(preset["residue_tonnes"] or 0.0),
-        step=0.5,
+        step=0.1,
     )
-    budget = st.number_input("Cash Budget (₹)", min_value=0, max_value=500000, value=int(preset["budget_inr"]), step=250)
-    window = st.number_input("Sowing Window (days)", min_value=1, max_value=90, value=int(preset["sowing_window_days"]), step=1)
+    budget = st.number_input("Cash Budget (₹)", min_value=0, value=int(preset["budget_inr"]), step=1)
+    window = st.number_input("Sowing Window (days)", min_value=1, value=int(preset["sowing_window_days"]), step=1)
     machinery = st.selectbox("Machinery Access", ["rental", "owned", "none"], index=["rental", "owned", "none"].index(preset["machinery_access"]))
 
     if st.button("▶ Run 8-Agent Analysis", type="primary", use_container_width=True):

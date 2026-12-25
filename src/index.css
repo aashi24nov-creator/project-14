@@ -103,6 +103,258 @@
   background: #8aa38e;
 }
 
+@keyframes animeCloudAcross {
+  0% {
+    transform: translateX(-35vw);
+  }
+  100% {
+    transform: translateX(130vw);
+  }
+}
+
+@keyframes animeSunbeamPulse {
+  0%, 100% {
+    opacity: 0.22;
+    transform: rotate(-28deg) scaleY(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: rotate(-25deg) scaleY(1.06);
+  }
+}
+
+@keyframes animeKenBurns {
+  0% {
+    transform: scale(1.04) translate(0%, 0%);
+  }
+  50% {
+    transform: scale(1.08) translate(-1%, -0.8%);
+  }
+  100% {
+    transform: scale(1.04) translate(0%, 0%);
+  }
+}
+
+@keyframes animeBirdGlide {
+  0% {
+    transform: translate(-15vw, 12px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(55vw, -18px);
+  }
+  92% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(120vw, -4px);
+    opacity: 0;
+  }
+}
+
+@keyframes animeWingFlap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.28);
+  }
+}
+
+@keyframes animeLeafFloat {
+  0% {
+    transform: translate(-10vw, -12vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(48vw, 42vh) rotate(190deg);
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(112vw, 92vh) rotate(390deg);
+    opacity: 0;
+  }
+}
+
+@keyframes animeWindStreak {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.52;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(130%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes animeFirefly {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.25;
+  }
+  35% {
+    transform: translate(18px, -24px) scale(1.15);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate(-12px, -42px) scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+@keyframes animeWheatSway {
+  0%, 100% {
+    transform: skewX(-3.2deg) scaleY(1);
+  }
+  50% {
+    transform: skewX(3.5deg) scaleY(1.03);
+  }
+}
+
+@keyframes animeWheatSwayAlt {
+  0%, 100% {
+    transform: skewX(2.8deg) scaleY(1.02);
+  }
+  50% {
+    transform: skewX(-3.4deg) scaleY(0.99);
+  }
+}
+
+@keyframes animeFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes animeAuraPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(127, 230, 173, 0.55), 0 10px 30px -6px rgba(19, 108, 63, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(233, 196, 119, 0), 0 16px 40px -6px rgba(233, 196, 119, 0.5);
+  }
+}
+
+.animate-cloud-across {
+  animation: animeCloudAcross 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-sunbeam {
+  transform-origin: right center;
+  animation: animeSunbeamPulse 7.5s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: animeKenBurns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bird-glide {
+  animation: animeBirdGlide 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-wing-flap {
+  transform-origin: center center;
+  animation: animeWingFlap 0.34s ease-in-out infinite;
+}
+
+.animate-leaf-float {
+  animation: animeLeafFloat 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wind-streak {
+  animation: animeWindStreak 9s linear infinite;
+}
+
+.animate-firefly {
+  animation: animeFirefly 7s ease-in-out infinite;
+}
+
+.animate-wheat-sway {
+  transform-origin: bottom center;
+  animation: animeWheatSway 4.8s ease-in-out infinite;
+}
+
+.animate-wheat-sway-alt {
+  transform-origin: bottom center;
+  animation: animeWheatSwayAlt 6.1s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: animeFloatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-cta-aura {
+  animation: animeAuraPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes weatherRaySpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes weatherRainFall {
+  0% {
+    transform: translate(0px, -12px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-10px, 56px);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherCloudBob {
+  0%, 100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-weather-spin {
+  animation: weatherRaySpin 14s linear infinite;
+}
+
+.animate-weather-rain {
+  animation: weatherRainFall 1.15s linear infinite;
+}
+
+.animate-weather-cloud {
+  animation: weatherCloudBob 4.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -63,9 +63,6 @@ export function validateFarmInputRaw(input: FarmInput): string[] {
   if (!Number.isFinite(input.landAreaAcres) || input.landAreaAcres <= 0) {
     errors.push('Land area must be greater than 0 acres.');
   }
-  if (input.landAreaAcres > 500) {
-    errors.push('Land area above 500 acres should be split by plot for logistics.');
-  }
   if (
     input.residueTonnes !== undefined &&
     input.residueTonnes !== null &&

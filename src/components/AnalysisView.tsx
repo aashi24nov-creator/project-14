@@ -31,11 +31,18 @@ import {
   FinancialBarsChart,
   ImpactEquivalentsStrip,
 } from './VisualCharts.tsx';
+import {
+  LiveAgentsBoard,
+  type LiveAgentState,
+} from './LiveAgentsBoard.tsx';
+import { ZeroBurnBadgeCard } from './ZeroBurnBadgeCard.tsx';
+import { GrowingFarmIllustration } from './GrowingFarmIllustration.tsx';
 
 interface AnalysisViewProps {
   activeResult: AnalysisResult | null;
   isLoading: boolean;
   error: string | null;
+  liveAgentStates: Record<number, LiveAgentState>;
   onRunAnalysis: (input: FarmInput) => Promise<void>;
   onSaveDecision: (runId: string, decision: HumanDecision) => void;
   onOpenChat: () => void;
@@ -63,6 +70,7 @@ export function AnalysisView({
   activeResult,
   isLoading,
   error,
+  liveAgentStates,
   onRunAnalysis,
   onSaveDecision,
   onOpenChat,
@@ -260,9 +268,8 @@ export function AnalysisView({
                 </label>
                 <input
                   type="number"
-                  min={0.5}
-                  max={500}
-                  step={0.5}
+                  min={0.01}
+                  step="any"
                   required
                   value={form.landAreaAcres}
                   onChange={(e) => setForm({ ...form, landAreaAcres: Number(e.target.value) })}
@@ -275,8 +282,8 @@ export function AnalysisView({
                 </label>
                 <input
                   type="number"
-                  min={0.1}
-                  step={0.1}
+                  min={0.01}
+                  step="any"
                   value={residueOverrideStr}
                   onChange={(e) => setResidueOverrideStr(e.target.value)}
                   placeholder="Auto"
@@ -293,7 +300,7 @@ export function AnalysisView({
                 <input
                   type="number"
                   min={0}
-                  step={250}
+                  step="any"
                   required
                   value={form.budgetInr}
                   onChange={(e) => setForm({ ...form, budgetInr: Number(e.target.value) })}
@@ -307,7 +314,7 @@ export function AnalysisView({
                 <input
                   type="number"
                   min={1}
-                  max={90}
+                  step="any"
                   required
                   value={form.sowingWindowDays}
                   onChange={(e) => setForm({ ...form, sowingWindowDays: Number(e.target.value) })}
@@ -491,19 +498,14 @@ export function AnalysisView({
           )}
 
           {isLoading && (
-            <div className="surface-dark rounded-2xl p-8 text-white space-y-6 animate-rise">
-              <div className="flex items-center gap-3 text-sm font-medium text-[#AEE8C6]">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Running 8 specialized agents & Gemini advisory...</span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-16 rounded-xl bg-white/10 animate-pulse" />
-                ))}
-              </div>
-              <div className="h-24 rounded-xl bg-white/5 animate-pulse" />
-            </div>
+            <LiveAgentsBoard states={liveAgentStates} isRunning={true} />
           )}
+
+          {!isLoading &&
+            error &&
+            Object.values(liveAgentStates).some((s) => s.status === 'error') && (
+              <LiveAgentsBoard states={liveAgentStates} isRunning={false} />
+            )}
 
           {activeResult && !isLoading && topPathway && (
             <div className="space-y-5 animate-rise">
@@ -892,6 +894,21 @@ export function AnalysisView({
               </div>
 
               <div className="space-y-3 pt-2">
+                <GrowingFarmIllustration
+                  isGreen={Boolean(
+                    activeResult.decision?.status === 'approved' &&
+                      (() => {
+                        const chosen = activeResult.pathways.find(
+                          (p) => p.id === activeResult.decision?.selectedPathwayId
+                        );
+                        return (
+                          chosen &&
+                          chosen.residueDiversionPct >= 80 &&
+                          !chosen.name.toLowerCase().includes('open burn')
+                        );
+                      })()
+                  )}
+                />
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
@@ -922,6 +939,25 @@ export function AnalysisView({
               </div>
             </section>
           </div>
+
+          {/* Zero-Burn Farmer Pledge Badge — ONLY shown after approving a non-burning plan */}
+          {activeResult.decision?.status === 'approved' &&
+            (() => {
+              const approvedPathway = activeResult.pathways.find(
+                (p) => p.id === activeResult.decision?.selectedPathwayId
+              );
+              const isNoBurn =
+                approvedPathway &&
+                approvedPathway.residueDiversionPct >= 80 &&
+                !approvedPathway.name.toLowerCase().includes('open burn');
+              if (!approvedPathway || !isNoBurn) return null;
+              return (
+                <ZeroBurnBadgeCard
+                  result={activeResult}
+                  pathway={approvedPathway}
+                />
+              );
+            })()}
         </div>
       )}
     </div>
